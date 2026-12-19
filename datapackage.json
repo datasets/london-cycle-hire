@@ -1,7 +1,7 @@
 {
   "name": "london-cycle-hire",
   "title": "London Santander Cycles Hires, Daily since 2010",
-  "description": "How many times London's public hire bikes (Santander Cycles, once 'Boris bikes') are hired each day, month and year since the scheme opened on 30 July 2010: 156 million hires so far. Hires peaked at 11.5 million in 2022 and fell by a quarter in 2023; they were 9.1 million in 2025. The busiest day was 9 July 2015, a Tube strike, with 73,000 hires. From Transport for London via the London Datastore, updated monthly.",
+  "description": "How many times London's public hire bikes (Santander Cycles, once 'Boris bikes') are hired each day, month and year since the scheme opened on 30 July 2010: 156 million hires by November 2026. Hires peaked at 11.5 million in 2022 and fell by a quarter in 2023; they were 9.1 million in 2025. The busiest day was 9 July 2015, a Tube strike, with 73,000 hires. From Transport for London via the London Datastore, updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -18,14 +18,14 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "Package licence chosen by the publisher. The London Datastore publishes this data under the Open Government Licence v2.0 (attribution required: Transport for London), which permits copying, publishing and adaptation, including commercially, with attribution.",
-      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/"
+      "title": "Package licence chosen by the publisher. The London Datastore publishes this data under the Open Government Licence v2.0 (attribution required: Transport for London), which permits copying, publishing and adaptation, including commercially, with attribution. Source licence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
   "sources": [
     {
       "title": "Transport for London, Number of Bicycle Hires (Santander Cycles), London Datastore",
-      "path": "https://data.london.gov.uk/dataset/number-bicycle-hires"
+      "path": "https://data.london.gov.uk/dataset/number-of-bicycle-hires-2r84d"
     },
     {
       "title": "London Datastore API entry for the dataset (gives the current download URL)",
