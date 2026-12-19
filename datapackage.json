@@ -1,7 +1,7 @@
 {
   "name": "london-cycle-hire",
   "title": "London Santander Cycles Hires, Daily since 2010",
-  "description": "How many times London's public hire bikes (Santander Cycles, once 'Boris bikes') are hired each day, month and year since the scheme opened on 30 July 2010: 156 million hires by November 2026. Hires peaked at 11.5 million in 2022 and fell by a quarter in 2023; they were 9.1 million in 2025. The busiest day was 9 July 2015, a Tube strike, with 73,000 hires. From Transport for London via the London Datastore, updated monthly.",
+  "description": "London's hire bikes (Santander Cycles, once 'Boris bikes') peaked at 11.5 million hires in 2022 and fell by a quarter in 2023; 2025 had 9.1 million, and the busiest day was 9 July 2015, a Tube strike, with 73,000. Hires each day, month and year since the scheme opened on 30 July 2010, 156 million by November 2026, from Transport for London via the London Datastore. Updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -153,7 +153,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#dc2626"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
