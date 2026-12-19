@@ -1,0 +1,191 @@
+{
+  "name": "london-cycle-hire",
+  "title": "London Santander Cycles Hires, Daily since 2010",
+  "description": "How many times London's public hire bikes (Santander Cycles, once 'Boris bikes') are hired each day, month and year since the scheme opened on 30 July 2010: 156 million hires so far. Hires peaked at 11.5 million in 2022 and fell by a quarter in 2023; they were 9.1 million in 2025. The busiest day was 9 July 2015, a Tube strike, with 73,000 hires. From Transport for London via the London Datastore, updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "London",
+    "cycle hire",
+    "Santander Cycles",
+    "Boris bikes",
+    "bike share",
+    "cycling",
+    "Transport for London",
+    "TfL",
+    "London Datastore"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Package licence chosen by the publisher. The London Datastore publishes this data under the Open Government Licence v2.0 (attribution required: Transport for London), which permits copying, publishing and adaptation, including commercially, with attribution.",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Transport for London, Number of Bicycle Hires (Santander Cycles), London Datastore",
+      "path": "https://data.london.gov.uk/dataset/number-bicycle-hires"
+    },
+    {
+      "title": "London Datastore API entry for the dataset (gives the current download URL)",
+      "path": "https://data.london.gov.uk/api/dataset/number-bicycle-hires"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": "date",
+          "dateField": "date",
+          "minRows": 5900
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Hires per calendar year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "hires",
+            "type": "integer",
+            "description": "Bike hires that year."
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "False for 2010 (from 30 July) and for the current year to date."
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "Hires per month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "hires",
+            "type": "integer",
+            "description": "Bike hires that month."
+          }
+        ]
+      }
+    },
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Hires per day since 30 July 2010",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day."
+          },
+          {
+            "name": "hires",
+            "type": "integer",
+            "description": "Bike hires that day."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual",
+      "title": "London's hire-bike trips peaked at 11.5 million in 2022, then fell by a quarter",
+      "description": "Santander Cycles hires per calendar year, 2011-2025 (complete years).",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.complete == true || datum.complete == 'True' || datum.complete == 'true'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? year(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.hires)/1e6",
+            "as": "m"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#dc2626"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "m",
+            "type": "quantitative",
+            "axis": {
+              "title": "Hires per year (millions)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "ordinal",
+              "title": "Year"
+            },
+            {
+              "field": "hires",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Hires"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
